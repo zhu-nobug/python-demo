@@ -1,0 +1,42 @@
+seed: 42
+train:
+  dataset:
+    root: data/processed
+    num_points: 2048
+    augmentations:
+      rotation: true
+      jitter: true
+      scale: true
+      dropout: 0.1
+  dataloader:
+    batch_size: 16
+    num_workers: 8
+    shuffle: true
+  optimizer:
+    lr: 0.0005
+    weight_decay: 0.05
+  scheduler:
+    type: cosine
+    warmup_epochs: 5
+  epochs: 200
+  log_interval: 20
+model:
+  input_dim: 6
+  embed_dim: 256
+  num_heads: 8
+  depth: 6
+  mlp_ratio: 4.0
+  projection_dim: 256
+  dropout: 0.1
+loss:
+  contrastive_temperature: 0.1
+  triplet_margin: 0.2
+  alpha: 0.5
+retrieval:
+  index_path: artifacts/index.faiss
+  embeddings_path: artifacts/embeddings.npy
+  topk: 10
+  nprobe: 16
+  faiss:
+    nlist: 512
+    m: 64
